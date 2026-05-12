@@ -168,6 +168,18 @@ button.ghost {
   overflow-y: auto;
 }
 
+.create-board-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.create-board-form button {
+  width: auto;
+  padding: 10px 14px;
+}
+
 .member-section {
   margin-top: 12px;
   padding-top: 12px;

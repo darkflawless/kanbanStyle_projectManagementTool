@@ -220,4 +220,3 @@ docker compose down -v
 
 MIT License - See [LICENSE](LICENSE) for details.
 
-> Template by [Hung Dang](https://github.com/hungdn1701)

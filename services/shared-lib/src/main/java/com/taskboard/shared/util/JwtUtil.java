@@ -17,7 +17,7 @@ import java.util.function.Function;
 @Component
 public class JwtUtil {
 
-    @Value("${jwt.secret:your-super-secret-jwt-key-change-in-production-at-least-256-bits}")
+    @Value("${jwt.secret:secretKeyForJwtGeneration-Set_That_Dai_Du_256_Bit_Hoac_Hon}")
     private String secret;
 
     @Value("${jwt.expiration:86400000}")

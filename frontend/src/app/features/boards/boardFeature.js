@@ -91,6 +91,37 @@ export function createBoardFeature({ dom, logger, boardApi, onBoardSelected }) {
   function bindEvents({ reloadTasks }) {
     dom.reloadBoardsBtn.addEventListener("click", loadBoards);
 
+    dom.createBoardForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const state = getState();
+
+      if (!state.token) {
+        alert("Please login first.");
+        return;
+      }
+
+      const name = dom.newBoardNameInput.value.trim();
+      if (!name) {
+        alert("Please enter board name.");
+        return;
+      }
+
+      try {
+        const body = await boardApi.createBoard(name);
+        const created = body?.data || null;
+        if (created?.id) {
+          setSelectedBoardId(created.id);
+        }
+        logger.info(`Created board ${name}`);
+        dom.createBoardForm.reset();
+        await loadBoards();
+        await reloadTasks();
+      } catch (error) {
+        logger.info(`Create board failed: ${error.message}`);
+        alert(error.message);
+      }
+    });
+
     dom.inviteMemberForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       const state = getState();
